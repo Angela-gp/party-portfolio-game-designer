@@ -10,7 +10,7 @@ if not defined GODOT (
   exit /b 1
 )
 if not exist "%ROOT%\recordings" mkdir "%ROOT%\recordings"
-echo Запись демо: игра проходит сама, окно закроется после финала.
-"%GODOT%" --path "%~dp0." --write-movie "%ROOT%\recordings\akihira_demo.avi" --fixed-fps 60 -- --demo
-echo Готово: %ROOT%\recordings\akihira_demo.avi
+echo Запись твоей игры (мышь = касание). Закрой окно, чтобы остановить запись.
+"%GODOT%" --path "%~dp0." --resolution 720x1280 --write-movie "%ROOT%\recordings\starhop_play.avi" --fixed-fps 60
+echo Готово: %ROOT%\recordings\starhop_play.avi
 pause
