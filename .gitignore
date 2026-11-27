@@ -1,0 +1,8 @@
+# Godot
+.godot/
+*.import
+# Видео и движки не храним в git: они тяжёлые, держи их на диске D
+recordings/*
+!recordings/README.md
+tools/*
+!tools/README.md
