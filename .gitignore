@@ -6,3 +6,11 @@ recordings/*
 !recordings/README.md
 tools/*
 !tools/README.md
+# .NET (LevelLab)
+**/bin/
+**/obj/
+# Unity, если папку открыть как проект
+games/unity/**/Library/
+games/unity/**/Temp/
+games/unity/**/Logs/
+games/unity/**/UserSettings/
