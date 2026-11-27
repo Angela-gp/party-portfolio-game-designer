@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ангелина Привалова — геймдизайнер</title>
+  <meta name="description" content="Портфолио геймдизайнера: мобильные и компьютерные игры на Godot, Unity и Unreal Engine, 3D-моделирование.">
+  <meta name="theme-color" content="#111113">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111113'/%3E%3Ctext x='16' y='21' font-family='Arial' font-size='14' font-weight='700' fill='%23fff' text-anchor='middle'%3EАП%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip" href="#main">К содержимому</a>
+
+  <header class="top" id="top">
+    <div class="wrap top__inner">
+      <a href="#top" class="brand">Ангелина Привалова</a>
+      <nav class="top__nav" aria-label="Разделы">
+        <a href="#works">Работы</a>
+        <a href="#skills">Навыки</a>
+        <a href="#about">Обо мне</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Геймдизайнер</p>
+        <h1 class="hero__title">Проектирую механики, уровни и баланс для мобильных и компьютерных игр.</h1>
+        <p class="hero__lead">Довожу идеи до играбельных прототипов на Godot, Unity и Unreal Engine. Занимаюсь 3D-моделированием игровых предметов.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#works">Смотреть работы</a>
+          <a class="btn" href="#contact">Контакты</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="works">
+      <div class="wrap">
+        <div class="section__head">
+          <h2 class="section__title">Работы</h2>
+          <div class="filters" role="tablist" aria-label="Направления" id="tabs"><!-- js --></div>
+        </div>
+        <div class="grid" id="grid"><!-- js --></div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <div class="wrap">
+        <h2 class="section__title">Навыки</h2>
+        <div class="cols">
+          <div class="col">
+            <h3>Геймдизайн</h3>
+            <ul>
+              <li>Core loop и игровые механики</li>
+              <li>Баланс и кривая сложности</li>
+              <li>Левел-дизайн и головоломки</li>
+              <li>Мета-прогрессия</li>
+              <li>Мобильный UX</li>
+              <li>Дизайн-документация</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3>Разработка</h3>
+            <ul>
+              <li>Прототипирование</li>
+              <li>Проверка баланса ботами и солвером</li>
+              <li>Процедурная генерация уровней</li>
+              <li>Метрики и анализ данных</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3>3D</h3>
+            <ul>
+              <li>Моделирование игровых предметов</li>
+              <li>UV-развёртка и текстуры</li>
+              <li>Стилизация и low-poly</li>
+              <li>Свет и рендер</li>
+            </ul>
+          </div>
+          <div class="col">
+            <h3>Инструменты</h3>
+            <dl class="tools">
+              <dt>Движки</dt><dd>Godot, Unity, Unreal Engine</dd>
+              <dt>Языки</dt><dd>GDScript, C#, C++, Go</dd>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap about">
+        <img class="about__photo" src="assets/photo.jpg" alt="Ангелина Привалова" width="640" height="800">
+        <div class="about__body">
+          <h2 class="section__title">Обо мне</h2>
+          <p>Пришла в геймдизайн из сценарного дела: начинала с интерактивных историй, персонажей и диалогов. Теперь делаю игры целиком — от правил и уровней до прототипа.</p>
+          <p>Мне важно, чтобы игру понимали без текста, а сложность росла честно. Поэтому каждую механику ввожу отдельно, а баланс проверяю данными.</p>
+          <h3 class="about__sub">Образование</h3>
+          <ul class="edu">
+            <li><span>МФПУ «Синергия»</span><span>Геймдизайн</span><span>2023 — 2027</span></li>
+            <li><span>ВКГТУ им. Д. Серикбаева</span><span>ИТ и искусственный интеллект</span><span>2023 — 2027</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <h2 class="section__title">Контакты</h2>
+        <p class="contact__lead">Открыта к предложениям о работе и стажировке.</p>
+        <ul class="contact__list">
+          <li>
+            <span class="contact__label">Почта</span>
+            <span class="contact__value" id="mailText">gelya.privalova@gmail.com</span>
+            <button class="link-btn" data-copy="mailText" type="button">Скопировать</button>
+          </li>
+          <li>
+            <span class="contact__label">Телефон</span>
+            <span class="contact__value" id="phoneText">+7 (705) 440 35 11</span>
+            <button class="link-btn" data-copy="phoneText" type="button">Скопировать</button>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer__inner">
+      <span>© <span id="year"></span> Ангелина Привалова</span>
+      <a href="#top">Наверх</a>
+    </div>
+  </footer>
+
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal__backdrop" data-close></div>
+    <article class="modal__panel" tabindex="-1">
+      <button class="modal__close" data-close aria-label="Закрыть">✕</button>
+      <div id="modalBody"></div>
+    </article>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
