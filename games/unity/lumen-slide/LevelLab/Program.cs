@@ -2,6 +2,7 @@
 //   dotnet run                — проверить все уровни солвером
 //   dotnet run -- gen <w> <h> <sparks> <snow> <cracked> <holes> <parMin> <parMax> [seed] [walls%] [maxDead%]
 //                             — сгенерировать кандидатов для нового урока
+//   dotnet run -- export <file.json> — выгрузить уровни, решения и метрики (для схем и графиков)
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -13,6 +14,7 @@ static class Program
     static int Main(string[] args)
     {
         if (args.Length > 0 && args[0] == "gen") return Generate(args);
+        if (args.Length > 1 && args[0] == "export") return Export(args[1]);
         return Check();
     }
 
@@ -38,6 +40,59 @@ static class Program
         }
         Console.WriteLine(failed == 0 ? "\nВсе уровни проходимы." : $"\nПроблемных уровней: {failed}");
         return failed == 0 ? 0 : 1;
+    }
+
+    // ---------- Выгрузка для документации ----------
+    static int Export(string file)
+    {
+        var sb = new StringBuilder("[\n");
+        var levels = Levels.All();
+        for (int li = 0; li < levels.Count; li++)
+        {
+            var lv = levels[li];
+            var r = Solver.Analyze(lv);
+            var cells = new List<string>();
+            var s = GameState.Initial(lv);
+            cells.Add($"[{s.Pos.X},{s.Pos.Y}]");
+            foreach (var d in r.Solution)
+            {
+                var m = Rules.Move(lv, s, d);
+                for (int i = 1; i < m.Path.Count; i++) cells.Add($"[{m.Path[i].X},{m.Path[i].Y}]");
+                cells.Add("null");
+                s = m.State;
+            }
+            double dead = 100.0 * r.DeadEndStates / Math.Max(1, r.ReachableStates);
+            double fall = 100.0 * r.FallMoves / Math.Max(1, r.TotalMoves);
+            var rows = new List<string>();
+            for (int y = 0; y < lv.H; y++)
+            {
+                var row = new StringBuilder();
+                for (int x = 0; x < lv.W; x++)
+                {
+                    var p = new P(x, y);
+                    char c;
+                    switch (lv.BaseCell(x, y))
+                    {
+                        case Cell.Wall: c = '#'; break;
+                        case Cell.Hole: c = '_'; break;
+                        case Cell.Snow: c = 'o'; break;
+                        case Cell.Cracked: c = 'x'; break;
+                        case Cell.Exit: c = 'E'; break;
+                        default: c = lv.SparkIndex(p) >= 0 ? '*' : (p.Equals(lv.Start) ? 'S' : '.'); break;
+                    }
+                    row.Append(c);
+                }
+                rows.Add("\"" + row + "\"");
+            }
+            sb.Append($"  {{\"name\": \"{lv.Name}\", \"par\": {r.Par}, \"solutions\": {r.Solutions}, \"states\": {r.ReachableStates}, " +
+                      $"\"dead\": {dead.ToString("0", System.Globalization.CultureInfo.InvariantCulture)}, \"fall\": {fall.ToString("0", System.Globalization.CultureInfo.InvariantCulture)}, " +
+                      $"\"solution\": \"{Arrows(r.Solution)}\", \"rows\": [{string.Join(", ", rows)}], \"path\": [{string.Join(", ", cells)}]}}");
+            sb.Append(li < levels.Count - 1 ? ",\n" : "\n");
+        }
+        sb.Append("]\n");
+        System.IO.File.WriteAllText(file, sb.ToString());
+        Console.WriteLine("Выгружено уровней: " + levels.Count + " → " + file);
+        return 0;
     }
 
     // ---------- Генератор кандидатов ----------
